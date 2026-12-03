@@ -1,25 +1,21 @@
+# HiriFPS
 
-![chiaki-ng Logo](gui/res/chiaking-logo.svg)
+Client Remote Play PS4 et PS5 dérivé de chiaki-ng. La version J1 fournit le streaming d’origine. La génération d’images est prévue pour un jalon ultérieur.
 
-# [chiaki-ng](https://chiaki-ng.github.io/chiaki-ng/)
+## Installation Windows
 
-An open source PlayStation remote play project serving as the next-generation of Chiaki with improvements and ongoing support now that the original Chiaki project is in maintenance mode only. [Click here to see the accompanying site for documentation, updates and more](https://chiaki-ng.github.io/chiaki-ng/).
+Dans GitHub Actions, ouvrir le build Windows réussi de la branche j1/branding. Télécharger l’artefact HiriFPS Windows x64 installer, extraire le ZIP et lancer son installateur. Le menu Démarrer contient HiriFPS et son raccourci OpenGL.
 
-## Discord
-[chiaki-ng community Discord](https://discord.gg/tAMbRuwXDH)
+## Première connexion
 
-## Official downloads
-Only download chiaki-ng from these sources:
+Activer Lecture à distance sur la console. Lancer HiriFPS, sélectionner la console sur le réseau local et suivre le dialogue d’enregistrement. Les préférences sont stockées sous Hirigor/HiriFPS. Pour reprendre une configuration chiaki-ng, utiliser « Export settings to file » dans chiaki-ng puis « Import settings from file » dans HiriFPS. Garder cet export privé.
 
-- [GitHub Releases](https://github.com/chiaki-ng/chiaki-ng/releases)
-- [Flathub](https://flathub.org/apps/io.github.streetpea.Chiaki4deck)
-- winget: `winget install --id=StreetPea.chiaki-ng -e`
-- Homebrew: `brew install --cask streetpea/streetpea/chiaki-ng`
+## Dépannage
 
-Other websites offering chiaki-ng downloads, such as chiaki-ng.com, are not run by this project, and we can't vouch for the files they serve.
+Si la fenêtre reste noire, essayer le raccourci OpenGL. Si la console est absente, vérifier que le PC et la console sont sur le même réseau et essayer l’ajout manuel dans le client.
 
-## Disclaimer
-This project is not endorsed or certified by Sony Interactive Entertainment LLC.
+## Sources et contributions
 
-Chiaki is a Free and Open Source Software Client for PlayStation 4 and PlayStation 5 Remote Play
-for Linux, FreeBSD, OpenBSD, Android, macOS, Windows, Nintendo Switch and potentially even more platforms.
+Le rapport de compilation indique le commit source. Le code est disponible dans [Hirigor/HiriFPS](https://github.com/Hirigor/HiriFPS). Voir LICENSE, NOTICE.md, CONTRIBUTING.md et docs/ARCHITECTURE.md.
+
+Non affilié ni approuvé par Sony Interactive Entertainment.

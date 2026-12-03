@@ -1,0 +1,25 @@
+name: HiriFPS Linux x64
+on:
+  push:
+    branches: ['j1/branding']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates build-essential cmake ninja-build pkg-config libplacebo-dev qt6-base-private-dev qt6-declarative-dev qt6-svg-dev qt6-webengine-dev libsdl2-dev libavcodec-dev libavutil-dev libavformat-dev libavfilter-dev libopus-dev libssl-dev libjson-c-dev libminiupnpc-dev libhidapi-dev libfftw3-dev protobuf-compiler python3-protobuf libprotobuf-dev libudev-dev libevdev-dev libspeexdsp-dev libvulkan-dev libevent-dev libva-dev libzstd-dev libbrotli-dev libpsl-dev
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - name: Build and test desktop client
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel 3 --target chiaki chiaki-unit
+          ctest --test-dir build --output-on-failure --no-tests=error
+          QT_QPA_PLATFORM=offscreen build/gui/chiaki --help

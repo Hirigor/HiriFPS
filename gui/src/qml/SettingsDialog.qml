@@ -3136,7 +3136,9 @@ DialogView {
                     Layout.preferredWidth: 400
                     verticalAlignment: Text.AlignTop
                     wrapMode: Text.Wrap
-                    text: "<h1>chiaki-ng</h1> by Street Pea, version %1
+                    onLinkActivated: link => Qt.openUrlExternally(link)
+                    text: "<h1>HiriFPS</h1> version %1<br>Based on chiaki-ng by Street Pea
+                        <p><a href='https://github.com/Hirigor/HiriFPS'>HiriFPS source code</a></p>
                         <h2>Fork of Chiaki</h2> by Florian Markl at version 2.1.1
 
                         <p>This program is free software: you can redistribute it and/or modify

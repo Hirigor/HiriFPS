@@ -22,13 +22,13 @@ BEGIN
         BLOCK "080904b0"
         BEGIN
             VALUE "Comments", "next-generation of Chiaki"
-            VALUE "CompanyName", "Stret Pea"
+            VALUE "CompanyName", "Hirigor"
             VALUE "FileDescription", "Open-Source PlayStation Remote Play App"
             VALUE "FileVersion", VER_FILEVERSION_STR
-            VALUE "InternalName", "chiaki-ng"
+            VALUE "InternalName", "HiriFPS"
             VALUE "LegalCopyright", "AGPLv3 Stret Pea 2022"
             VALUE "OriginalFilename", "chiaki.exe"
-            VALUE "ProductName", "chiaki-ng"
+            VALUE "ProductName", "HiriFPS"
             VALUE "ProductVersion", VER_PRODUCTVERSION_STR
         END
     END

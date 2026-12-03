@@ -3,7 +3,7 @@ run-name: Windows x64 build and tests (${{ github.ref_name }})
 
 on:
   push:
-    branches: ['audit/j0']
+    branches: ['audit/j0', 'j1/branding']
     paths: ['.github/workflows/build-msys2.yml', 'lib/**', 'gui/**', 'test/**', '**/CMakeLists.txt']
   workflow_dispatch:
     inputs:
@@ -125,13 +125,14 @@ jobs:
           CHIAKI_VERSION_MINOR="$(grep 'CHIAKI_VERSION_MINOR' CMakeLists.txt | grep -Eo '[0-9]+')"
           CHIAKI_VERSION_PATCH="$(grep 'CHIAKI_VERSION_PATCH' CMakeLists.txt | grep -Eo '[0-9]+')"
           RELEASE_PACKAGE_FILE="chiaki-ng-win_x64-MSYS2-portable-$CHIAKI_VERSION_MAJOR.$CHIAKI_VERSION_MINOR.$CHIAKI_VERSION_PATCH-test-build-${{ github.sha }}.zip"
+          cp LICENSE NOTICE.md chiaki-ng-Win/
           zip -r $RELEASE_PACKAGE_FILE chiaki-ng-Win
           echo "RELEASE_PACKAGE_PATH=${RELEASE_PACKAGE_FILE}" >> $GITHUB_ENV
 
       - name: Upload chiaki-ng Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: chiaki-ng-win_x64-MSYS2-Release-portable.zip
+          name: HiriFPS-Windows-x64-portable.zip
           path: ${{ env.RELEASE_PACKAGE_PATH }}
           if-no-files-found: error
           retention-days: 7
@@ -145,7 +146,7 @@ jobs:
       - name: Upload chiaki-ng Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: chiaki-ng-win_x64-MSYS2-Release-installer.exe
+          name: HiriFPS-Windows-x64-installer.exe
           path: chiaki-ng-windows-installer.exe
           if-no-files-found: error
           retention-days: 7
