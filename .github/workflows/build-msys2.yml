@@ -1,6 +1,9 @@
 name: Build chiaki-ng msys2 x86 Windows
 
 on:
+  push:
+    branches: ['audit/j0']
+    paths: ['.github/workflows/build-msys2.yml']
   workflow_dispatch:
     inputs:
       libplacebo_version:
@@ -93,12 +96,24 @@ jobs:
 
       - name: Configure chiaki-ng
         run: |
-          cmake -S . -B build -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCHIAKI_ENABLE_CLI=OFF
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCHIAKI_ENABLE_CLI=OFF -DCHIAKI_ENABLE_TESTS=ON
 
-      - name: Build chiaki-ng
-        run: |
-          cmake --build build --config Release --clean-first --target chiaki
-          
+      - name: Build client and unit tests
+        run: cmake --build build --config Release --target chiaki chiaki-unit
+
+      - name: Test Windows build
+        run: ctest --test-dir build -C Release --no-tests=error --output-on-failure --output-junit windows-unit.xml
+
+      - name: Save Windows test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-unit-results
+          path: |
+            build/windows-unit.xml
+            build/Testing/Temporary/LastTest.log
+          if-no-files-found: warn
+
       - name: Deploy chiaki-ng
         run: |
           ./scripts/deploy-windows-msys2.sh chiaki-ng-Win build/gui/chiaki.exe "${{ github.workspace }}/build/third-party/cpp-steam-tools" /mingw64 gui/src/qml
