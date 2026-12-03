@@ -1,4 +1,5 @@
 import QtQuick
+import QtCore as Core
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Controls.Material
@@ -8,12 +9,21 @@ import org.streetpea.chiaking
 Pane {
     padding: 0
     id: consolePane
+    Core.Settings {
+        id: onboarding
+        category: "HiriFPSOnboarding"
+        property bool offeredImport: false
+    }
     StackView.onActivated: {
         forceActiveFocus(Qt.TabFocusReason);
         if(!Chiaki.autoConnect && !root.initialAsk && !Chiaki.window.directStream)
         {
             root.initialAsk = true;
-            if(Chiaki.settings.addSteamShortcutAsk && (typeof Chiaki.createSteamShortcut === "function"))
+            if (!onboarding.offeredImport) {
+                onboarding.offeredImport = true;
+                root.showConfirmDialog(qsTr("HiriFPS"), qsTr("Import an existing chiaki-ng profile from an exported INI file? You can also import it later in Settings."), () => Chiaki.settings.importSettings());
+            }
+            else if(Chiaki.settings.addSteamShortcutAsk && (typeof Chiaki.createSteamShortcut === "function"))
                 root.showRemindDialog(qsTr("Official Steam artwork + controller layout"), qsTr("Would you like to either create a new non-Steam game for chiaki-ng\nor update an existing non-Steam game with the official artwork and controller layout?") + "\n\n" + qsTr("(Note: If you select no now and want to do this later, click the button or press R3 from the main menu.)"), false, () => root.showSteamShortcutDialog(true));
             else if(Chiaki.settings.remotePlayAsk)
             {
