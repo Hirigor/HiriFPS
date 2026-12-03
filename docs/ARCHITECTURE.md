@@ -110,3 +110,7 @@ Sous Linux, une nouvelle exécution de `ctest --test-dir ../build-j0 --output-on
 ## Résultat de la compilation Windows du fork
 
 La [CI Windows x64 du fork](https://github.com/Hirigor/HiriFPS/actions/runs/47227150468) a terminé avec succès sur `audit/j0`, au commit `bbec6a96023296278bd6d393641bdb8e4aaf76a2`. Le runner a compilé le client et chiaki-unit, exécuté CTest, puis produit le rapport windows-unit-results, le ZIP portable et l’installeur. Le résultat concerne les tests pris en charge sous Windows. Le cas intermittent de déconnexion sous Linux reste ouvert. Une nouvelle exécution locale de CTest sous Linux a réussi (1 suite sur 1, 0,41 s). L’essai matériel déjà rapporté concerne la distribution amont v1.10.1 ; un essai du paquet de ce fork sur la PS5 reste à consigner.
+
+## Validation matérielle du paquet Windows J0
+
+Essai du paquet du fork sur PS5 en LAN, confirmé par l’utilisateur : image et son corrects, commandes DualSense Edge fonctionnelles, fermeture et reconnexion réussies. Le parcours de référence Remote Play Windows/LAN est validé. L’intermittence du test Linux de déconnexion reste ouverte. La session d’endurance de deux heures et le parcours internet restent à mesurer.
