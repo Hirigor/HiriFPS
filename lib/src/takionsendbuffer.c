@@ -67,8 +67,12 @@ error_packets:
 
 CHIAKI_EXPORT void chiaki_takion_send_buffer_fini(ChiakiTakionSendBuffer *send_buffer)
 {
+	ChiakiErrorCode err = chiaki_mutex_lock(&send_buffer->mutex);
+	assert(err == CHIAKI_ERR_SUCCESS);
 	send_buffer->should_stop = true;
-	ChiakiErrorCode err = chiaki_cond_signal(&send_buffer->cond);
+	err = chiaki_cond_signal(&send_buffer->cond);
+	assert(err == CHIAKI_ERR_SUCCESS);
+	err = chiaki_mutex_unlock(&send_buffer->mutex);
 	assert(err == CHIAKI_ERR_SUCCESS);
 	err = chiaki_thread_join(&send_buffer->thread, NULL);
 	assert(err == CHIAKI_ERR_SUCCESS);
