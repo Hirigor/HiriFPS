@@ -4,7 +4,7 @@ run-name: Windows x64 build and tests (${{ github.ref_name }})
 on:
   push:
     branches: ['audit/j0']
-    paths: ['.github/workflows/build-msys2.yml']
+    paths: ['.github/workflows/build-msys2.yml', 'lib/**', 'gui/**', 'test/**', '**/CMakeLists.txt']
   workflow_dispatch:
     inputs:
       libplacebo_version:
