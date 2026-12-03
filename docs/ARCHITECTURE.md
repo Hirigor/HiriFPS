@@ -114,3 +114,7 @@ La [CI Windows x64 du fork](https://github.com/Hirigor/HiriFPS/actions/runs/4722
 ## Validation matérielle du paquet Windows J0
 
 Essai du paquet du fork sur PS5 en LAN, confirmé par l’utilisateur : image et son corrects, commandes DualSense Edge fonctionnelles, fermeture et reconnexion réussies. Le parcours de référence Remote Play Windows/LAN est validé. L’intermittence du test Linux de déconnexion reste ouverte. La session d’endurance de deux heures et le parcours internet restent à mesurer.
+
+### Diagnostic de déconnexion sous Linux
+
+Le test isolé `/chiaki/takion/send_after_receive_error` a expiré au 18e lancement du binaire amont. Dans `chiaki_takion_send_buffer_fini`, le thread de fermeture écrit `should_stop` et signale la condition hors mutex, alors que le worker vérifie le prédicat sous mutex avant de se mettre en attente. Un signal peut ainsi être perdu. Un binaire expérimental a été relié avec une copie temporaire de cette fonction prenant le mutex avant l’écriture et le libérant après le signal, avant la jonction du thread. Sur le même hôte, 500/500 lancements isolés et 125/125 tests de la suite complète ont réussi avec cette modification. Ce résultat étaye la cause proposée sans prouver quelle séquence exacte a eu lieu lors du timeout. Le code distribué du fork conserve libchiaki amont.
