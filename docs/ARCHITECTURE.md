@@ -118,3 +118,15 @@ Essai du paquet du fork sur PS5 en LAN, confirmé par l’utilisateur : image et
 ### Diagnostic de déconnexion sous Linux
 
 Le test isolé `/chiaki/takion/send_after_receive_error` a expiré au 18e lancement du binaire amont. Dans `chiaki_takion_send_buffer_fini`, le thread de fermeture écrit `should_stop` et signale la condition hors mutex, alors que le worker vérifie le prédicat sous mutex avant de se mettre en attente. Un signal peut ainsi être perdu. Un binaire expérimental a été relié avec une copie temporaire de cette fonction prenant le mutex avant l’écriture et le libérant après le signal, avant la jonction du thread. Sur le même hôte, 500/500 lancements isolés et 125/125 tests de la suite complète ont réussi avec cette modification. Ce résultat étaye la cause proposée sans prouver quelle séquence exacte a eu lieu lors du timeout. Le code distribué du fork conserve libchiaki amont.
+
+## Clôture de J0
+
+Le correctif autorisé de fermeture du thread est intégré au commit `63e2429f`. Le build `ed3b2193` a passé 500 exécutions isolées du test de déconnexion et 20 suites CTest consécutives sous Linux. Commandes après configuration :
+
+```bash
+cmake --build ../build-j0 --parallel 4 --target chiaki-unit chiaki
+for i in {1..500}; do ../build-j0/test/chiaki-unit /chiaki/takion/send_after_receive_error || exit 1; done
+ctest --test-dir ../build-j0 --repeat until-fail:20 --output-on-failure
+```
+
+La [CI Windows x64](https://github.com/Hirigor/HiriFPS/actions/runs/47229604706/attempts/2) a compilé le client, passé CTest et produit les deux paquets après une première tentative interrompue au téléchargement des dépendances MSYS2. L’essai réel PS5/LAN documenté ci-dessus portait sur le paquet précédent. Les essais internet et d’endurance restent à effectuer.
